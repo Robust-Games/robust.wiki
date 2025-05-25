@@ -28,6 +28,8 @@ jacocoTestReport {
     }
 }
 
+```
+
 
 ### Beispiel-Testklasse:
 
@@ -50,7 +52,7 @@ public class RobustServerApplicationTest extends FxGLTest {
         });
     }
 }
-
+```
 # Checkstyle
 
 Checkstyle ist ein Tool zur statischen Codeanalyse.
