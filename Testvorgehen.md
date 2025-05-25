@@ -8,6 +8,26 @@ Beim Starten der Anwendung **"Run with Coverage"** auswählen.
 # TextFX / FXGL Tests
 
 ### Anpassung in `build.gradle` notwendig.
+```java
+apply plugin: 'jacoco'
+
+jacoco {
+    toolVersion = "0.8.10"
+}
+
+test {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
 
 ### Beispiel-Testklasse:
 
