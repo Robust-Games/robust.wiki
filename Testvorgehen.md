@@ -5,6 +5,23 @@ Beim Starten der Anwendung **"Run with Coverage"** auswählen.
 
 ---
 
+# Checkstyle
+
+Checkstyle ist ein Tool zur statischen Codeanalyse.
+
+## Installation
+
+- Installiere das Plugin **Checkstyle-IDEA** in deiner IDE.
+
+## Verwendung
+
+- Gehe in der IDE zu:  
+  `Tools` > `Checkstyle`
+- Wähle die Konfiguration **google** aus (strengere Regeln).
+- Wenn Probleme auftreten, kann man später auf **sun** umstellen (weniger streng).
+
+---
+
 # TextFX / FXGL Tests
 
 ### Anpassung in `build.gradle` notwendig.
@@ -53,21 +70,3 @@ public class RobustServerApplicationTest extends FxGLTest {
     }
 }
 ```
-# Checkstyle
-
-Checkstyle ist ein Tool zur statischen Codeanalyse.
-
-## Installation
-
-- Installiere das Plugin **Checkstyle-IDEA** in deiner IDE.
-
-## Verwendung
-
-- Gehe in der IDE zu:  
-  `Tools` > `Checkstyle`
-- Wähle die Konfiguration **google** aus (strengere Regeln).
-- Wenn Probleme auftreten, kann man später auf **sun** umstellen (weniger streng).
-
----
-
-Checkstyle hilft dabei, den Code konsistent und sauber zu halten.
