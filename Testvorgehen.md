@@ -16,7 +16,7 @@ Checkstyle ist ein Tool zur statischen Codeanalyse.
 ## Verwendung
 
 - Gehe in der IDE zu:  
-  `Tools` > `Checkstyle`
+  `Files`>`Settings`>`Tools` > `Checkstyle`
 - Wähle die Konfiguration **google** aus (strengere Regeln).
 - Wenn Probleme auftreten, kann man später auf **sun** umstellen (weniger streng).
 
