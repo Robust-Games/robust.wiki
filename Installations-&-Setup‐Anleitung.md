@@ -11,7 +11,7 @@
 
 ```bash
 git clone https://github.com/Robust-Games/robust.git
-
+```
 ## 2. Projekt in IntelliJ öffnen
 
 - IntelliJ starten  
