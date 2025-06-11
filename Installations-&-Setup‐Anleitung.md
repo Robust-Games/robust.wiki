@@ -7,8 +7,6 @@
 - **Gradle** – Wrapper im Projekt ausreichend
 - **Git** – zum Klonen des Repositories
 
----
-
 ## 1. Repository klonen
 
 ```bash
@@ -20,14 +18,10 @@ git clone https://github.com/Robust-Games/robust.git
 - `File` > `Open` > Projektordner auswählen  
 - IntelliJ erkennt automatisch `build.gradle.kts` und importiert das Projekt
 
----
-
 ## 3. Gradle-Abhängigkeiten laden
 
 - IntelliJ lädt automatisch alle Abhängigkeiten  
 - Build ausführen: Gradle > Reload Project
-
----
 
 ## 4. Java-Version konfigurieren
 
@@ -35,14 +29,10 @@ git clone https://github.com/Robust-Games/robust.git
   - **Project SDK** auf Java 21 setzen
   - Unter **Modules > Language Level** dieselbe Version wählen
 
----
-
 ## 5. Startklasse ausführen
 
 - Rechtsklick auf `RobustApplication.java` > `Run 'Main'`  
 - Alternativ: Neue Run-Konfiguration vom Typ `Application` anlegen
-
----
 
 ## 7. Zur Entwicklung Beitragen
 
