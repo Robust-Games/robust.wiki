@@ -27,22 +27,24 @@ Lade IntelliJ IDEA herunter und installiere es:
 [https://www.jetbrains.com/idea/download/](https://www.jetbrains.com/idea/download/)
 
 ### 1.3 **Projekt klonen**
-
+Über HTTPS:
 ```bash
-git clone <GitLab-Repository-URL>
-cd <Projektordner>
+git clone https://github.com/Robust-Games/robust.git
+cd robust
 ```
+Von hier die Repository von Client und Server erreichbar
 
 ### 1.4 **Projekt in IntelliJ öffnen**
-Öffne das geklonte Projekt als Maven- oder Gradle-Projekt (je nach Konfiguration).
 
 ### 1.5 **Abhängigkeiten herunterladen**
-IntelliJ lädt die Abhängigkeiten automatisch (JavaFX, FXGL, Spring Boot, JUnit).
 
+IntelliJ lädt die Abhängigkeiten automatisch (JavaFX, FXGL, Spring Boot, JUnit).
+Bei Problemen run:
+´´ ./gradlew clean build --refresh-dependencies ´´
 ### 1.6 **Build und Tests ausführen**
 
 ```bash
-./gradlew build test
+./gradlew
 ```
 
 oder in IntelliJ über das Build- und Test-Tool.
@@ -61,10 +63,6 @@ oder in IntelliJ über das Build- und Test-Tool.
 
 * Build-Prozess
 * Testausführung (JUnit)
-* Deployment auf Test- oder Produktionsserver (Spring Boot API)
-
-
-### 3.4 Monitoring und Logs über Spring Boot Actuator (sofern konfiguriert).
 
 ---
 
