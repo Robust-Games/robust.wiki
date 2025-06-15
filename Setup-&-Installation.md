@@ -9,6 +9,7 @@
 1. Git (für Versionskontrolle)
 1. Internetverbindung für initiales Dependency-Setup
 1. Gradle
+
 weiteres: [https://github.com/Robust-Games/robust/wiki/Technologien](https://github.com/Robust-Games/robust/wiki/Technologien)
 
 ---
