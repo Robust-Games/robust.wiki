@@ -8,8 +8,7 @@
 1. Aseprite (für Animationen/Pixeldesign)
 1. Git (für Versionskontrolle)
 1. Internetverbindung für initiales Dependency-Setup
-1. Gradle oder Maven (je nach Projekt)
-
+1. Gradle
 ---
 
 ## 2. Schritt-für-Schritt-Anleitung für lokale Installation
