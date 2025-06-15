@@ -29,9 +29,7 @@ Lade IntelliJ IDEA herunter und installiere es:
 Über HTTPS:
 ```bash
 git clone https://github.com/Robust-Games/robust.git
-cd robust
 ```
-Von hier die Repository von Client und Server erreichbar
 
 ### 2.4 **Projekt in IntelliJ öffnen**
 
