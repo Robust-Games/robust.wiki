@@ -12,4 +12,4 @@ Development Stack (Java-basiert)
 * JavaFX – GUI-Framework
 * FXGL – Game-Engine auf JavaFX-Basis
 * JUnit – Testing-Framework
-* Spring Boot – Server- und API-Management
+* FXGL-Bundle – Server- und API-Management
