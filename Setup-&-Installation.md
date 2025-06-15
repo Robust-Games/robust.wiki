@@ -13,7 +13,7 @@
 
 ## 2. Schritt-für-Schritt-Anleitung für lokale Installation
 
-###1.1 **Java 21 installieren**
+### 1.1 **Java 21 installieren**
 Stelle sicher, dass Java 21 auf deinem System installiert ist.
 Prüfen mit:
 
