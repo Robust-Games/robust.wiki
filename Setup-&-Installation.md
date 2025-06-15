@@ -22,11 +22,11 @@ Prüfen mit:
 java -version
 ```
 
-###1.2 **IntelliJ IDEA installieren**
+### 1.2 **IntelliJ IDEA installieren**
 Lade IntelliJ IDEA herunter und installiere es:
 [https://www.jetbrains.com/idea/download/](https://www.jetbrains.com/idea/download/)
 
-###1.3 **Projekt klonen**
+### 1.3 **Projekt klonen**
 
 ```bash
 git clone <GitLab-Repository-URL>
