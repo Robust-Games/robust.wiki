@@ -13,7 +13,7 @@
 
 ## 2. Schritt-für-Schritt-Anleitung für lokale Installation
 
-### 1.1 **Java 21 installieren**
+### 2.1 **Java 21 installieren**
 Stelle sicher, dass Java 21 auf deinem System installiert ist.
 Prüfen mit:
 
@@ -21,11 +21,11 @@ Prüfen mit:
 java -version
 ```
 
-### 1.2 **IntelliJ IDEA installieren**
+### 2.2 **IntelliJ IDEA installieren**
 Lade IntelliJ IDEA herunter und installiere es:
 [https://www.jetbrains.com/idea/download/](https://www.jetbrains.com/idea/download/)
 
-### 1.3 **Projekt klonen**
+### 2.3 **Projekt klonen**
 Über HTTPS:
 ```bash
 git clone https://github.com/Robust-Games/robust.git
@@ -33,16 +33,16 @@ cd robust
 ```
 Von hier die Repository von Client und Server erreichbar
 
-### 1.4 **Projekt in IntelliJ öffnen**
+### 2.4 **Projekt in IntelliJ öffnen**
 
-### 1.5 **Abhängigkeiten herunterladen**
+### 2.5 **Abhängigkeiten herunterladen**
 
 IntelliJ lädt die Abhängigkeiten automatisch (JavaFX, FXGL, JUnit).
 Bei Problemen run:
 ```bash
 ./gradlew clean build --refresh-dependencies 
 ```
-### 1.6 **Build und Tests ausführen**
+### 2.6 **Build und Tests ausführen**
 
 ```bash
 ./gradlew
@@ -50,7 +50,7 @@ Bei Problemen run:
 
 oder in IntelliJ über das Build- und Test-Tool.
 
-### 1.7 **Assets bearbeiten (optional)**
+### 2.7 **Assets bearbeiten (optional)**
 
 * Tilemaps mit **Tiled** erstellen: [https://www.mapeditor.org/](https://www.mapeditor.org/)
 * Animationen mit **Aseprite** bearbeiten: [https://www.aseprite.org/](https://www.aseprite.org/)
