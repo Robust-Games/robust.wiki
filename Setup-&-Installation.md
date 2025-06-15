@@ -37,9 +37,9 @@ Von hier die Repository von Client und Server erreichbar
 
 ### 1.5 **Abhängigkeiten herunterladen**
 
-IntelliJ lädt die Abhängigkeiten automatisch (JavaFX, FXGL, Spring Boot, JUnit).
+IntelliJ lädt die Abhängigkeiten automatisch (JavaFX, FXGL, JUnit).
 Bei Problemen run:
-´´ ./gradlew clean build --refresh-dependencies ´´
+``` ./gradlew clean build --refresh-dependencies ```
 ### 1.6 **Build und Tests ausführen**
 
 ```bash
@@ -57,7 +57,7 @@ oder in IntelliJ über das Build- und Test-Tool.
 
 ## 3. Deployment-Details
 
-### **GitLab** dient als zentrale Versionsverwaltung und CI/CD-Plattform.
+### **GitHub** dient als zentrale Versionsverwaltung und CI/CD-Plattform.
 ### 1. 1. CI/CD-Pipeline automatisiert:
 
 * Build-Prozess
