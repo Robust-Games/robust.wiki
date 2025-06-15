@@ -15,7 +15,7 @@ Weiteres für die Dokumentation:
 
 # 2. Schritt-für-Schritt-Anleitung für lokale Installation
 
-## 2.1 **Java Development Kit (JDK) 21*
+## 2.1 **Java Development Kit (JDK) 21**
 
 ```bash
 sudo apt update
