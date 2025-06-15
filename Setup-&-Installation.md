@@ -24,7 +24,18 @@ java -version
 ### 2.2 **IntelliJ IDEA installieren**
 Lade IntelliJ IDEA herunter und installiere es:
 [https://www.jetbrains.com/idea/download/](https://www.jetbrains.com/idea/download/)
-
+```bash
+udo apt update
+sudo apt install openjdk-21-jdk
+echo 'export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64' >> ~/.bashrc
+echo 'export PATH=$JAVA_HOME/bin:$PATH' >> ~/.bashrc
+source ~/.bashrc
+```
+#Prüfe
+```bash
+echo $JAVA_HOME
+java -version
+```
 ### 2.3 **Projekt klonen**
 Über HTTPS:
 ```bash
