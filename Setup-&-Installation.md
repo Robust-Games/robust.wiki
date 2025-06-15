@@ -1,6 +1,18 @@
 # Projekt Setup Anleitung
 
-## 1. Schritt-für-Schritt-Anleitung für lokale Installation
+## 1. Abhängigkeiten / Voraussetzungen
+
+1. Java Development Kit (JDK) 21
+1. IntelliJ IDEA (Community oder Ultimate Edition)
+1. Tiled (für Tilemaps)
+1. Aseprite (für Animationen/Pixeldesign)
+1. Git (für Versionskontrolle)
+1. Internetverbindung für initiales Dependency-Setup
+1. Gradle oder Maven (je nach Projekt)
+
+---
+
+## 2. Schritt-für-Schritt-Anleitung für lokale Installation
 
 1.1 **Java 21 installieren**
 Stelle sicher, dass Java 21 auf deinem System installiert ist.
@@ -39,18 +51,6 @@ oder in IntelliJ über das Build- und Test-Tool.
 
 * Tilemaps mit **Tiled** erstellen: [https://www.mapeditor.org/](https://www.mapeditor.org/)
 * Animationen mit **Aseprite** bearbeiten: [https://www.aseprite.org/](https://www.aseprite.org/)
-
----
-
-## 2. Abhängigkeiten / Voraussetzungen
-
-1. Java Development Kit (JDK) 21
-1. IntelliJ IDEA (Community oder Ultimate Edition)
-1. Tiled (für Tilemaps)
-1. Aseprite (für Animationen/Pixeldesign)
-1. Git (für Versionskontrolle)
-1. Internetverbindung für initiales Dependency-Setup
-1. Gradle oder Maven (je nach Projekt)
 
 ---
 
