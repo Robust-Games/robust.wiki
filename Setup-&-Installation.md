@@ -36,13 +36,60 @@ source ~/.bashrc
 echo $JAVA_HOME
 java -version
 ```
-### 2.3 **Projekt klonen**
+### 2.3 **Projekt klonen oder Alternativ direkt als Projekt in IntelliJ öffnen**
 Über HTTPS:
 ```bash
 git clone https://github.com/Robust-Games/robust.git
 ```
 
-### 2.4 **Projekt in IntelliJ öffnen**
+### 2.4 **PGitHub-Zugriff in IntelliJ IDEA mit Personal Access Token (PAT)**
+
+1. Token auf GitHub erstellen
+[https://github.com/settings/tokens](https://github.com/settings/tokens)
+
+Klicke auf "Generate new token" → "Fine-grained token"
+
+Gib dem Token einen Namen (z. B. IntelliJ Access)
+
+Wähle:
+
+Repository-Zugriff: Repository deiner Wahl oder All repositories
+
+Permissions:
+
+Contents: Read and write
+
+Metadata: Read-only
+
+Optional: Pull requests, Issues usw.
+
+Token-Dauer festlegen (z. B. 90 Tage)
+
+Klicke Generate token und kopiere den Token sofort.
+
+2. Token in IntelliJ einrichten
+
+Öffne IntelliJ IDEA
+
+Gehe zu:File → Settings → Version Control → GitHub
+
+Klicke auf das +, um ein neues Konto hinzuzufügen
+
+Wähle:
+
+Log In via Token
+
+Füge den kopierten Token ein
+
+Bestätige mit Login
+
+3. Test: Git Pull/Push
+
+Öffne dein Projekt
+
+VCS → Git → Pull oder Push
+
+Wenn der Token korrekt ist, wird keine weitere Authentifizierung benötigt
 
 ### 2.5 **Abhängigkeiten herunterladen**
 
