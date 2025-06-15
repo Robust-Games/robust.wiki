@@ -39,7 +39,9 @@ Von hier die Repository von Client und Server erreichbar
 
 IntelliJ lädt die Abhängigkeiten automatisch (JavaFX, FXGL, JUnit).
 Bei Problemen run:
-``` ./gradlew clean build --refresh-dependencies ```
+```bash
+./gradlew clean build --refresh-dependencies 
+```
 ### 1.6 **Build und Tests ausführen**
 
 ```bash
