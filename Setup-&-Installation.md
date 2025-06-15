@@ -25,7 +25,7 @@ java -version
 Lade IntelliJ IDEA herunter und installiere es:
 [https://www.jetbrains.com/idea/download/](https://www.jetbrains.com/idea/download/)
 ```bash
-udo apt update
+sudo apt update
 sudo apt install openjdk-21-jdk
 echo 'export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64' >> ~/.bashrc
 echo 'export PATH=$JAVA_HOME/bin:$PATH' >> ~/.bashrc
@@ -44,51 +44,20 @@ git clone https://github.com/Robust-Games/robust.git
 
 ### 2.4 **PGitHub-Zugriff in IntelliJ IDEA mit Personal Access Token (PAT)**
 
-1. Token auf GitHub erstellen
+#### 2.4.1 Token auf GitHub erstellen: 
 [https://github.com/settings/tokens](https://github.com/settings/tokens)
 
-Klicke auf "Generate new token" → "Fine-grained token"
-
-Gib dem Token einen Namen (z. B. IntelliJ Access)
-
-Wähle:
-
-Repository-Zugriff: Repository deiner Wahl oder All repositories
-
-Permissions:
-
-Contents: Read and write
-
-Metadata: Read-only
-
-Optional: Pull requests, Issues usw.
-
-Token-Dauer festlegen (z. B. 90 Tage)
-
-Klicke Generate token und kopiere den Token sofort.
-
-2. Token in IntelliJ einrichten
-
-Öffne IntelliJ IDEA
-
-Gehe zu:File → Settings → Version Control → GitHub
-
+#### 2.4.2 Token in IntelliJ einrichten:
+Öffne IntelliJ IDEA : File > Settings > Version Control > GitHub
 Klicke auf das +, um ein neues Konto hinzuzufügen
-
 Wähle:
-
 Log In via Token
-
 Füge den kopierten Token ein
-
 Bestätige mit Login
 
-3. Test: Git Pull/Push
-
+#### 2.4.3 Prüfe: Git Pull/Push
 Öffne dein Projekt
-
 VCS → Git → Pull oder Push
-
 Wenn der Token korrekt ist, wird keine weitere Authentifizierung benötigt
 
 ### 2.5 **Abhängigkeiten herunterladen**
@@ -123,6 +92,7 @@ oder in IntelliJ über das Build- und Test-Tool.
 
 ---
 
-## 4. Hinweis
-
-Passe ggf. Pfade und Befehle an deine Projektstruktur und Umgebung an.
+## 4. Hinweise
+### 4.1 Linux-Spezifisch:
+### 4.2 Windows-Spezifisch:
+### 4.3 Mac-Spezifisch:
