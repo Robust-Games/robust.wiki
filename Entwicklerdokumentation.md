@@ -27,4 +27,27 @@ system
     └── Readme.txt
 
 ```
+# Mulit-Module
 
+* robustClient > FXGL-Spiel
+* robustServer > FXGL-Network
+
+Grund für Multimodul:
+Getrennte Abhängigkeiten, unterschiedliche Buildziele.
+
+# Entitäten Übersicht
+
+# Networking
+* Server: Single-Source-of-Truth
+* Client: Fat-Client, enthält gesamte Spiellogik
+* Rollback: bei verspäteten Server-Updates
+
+#  ECS-Arbeitsweise
+
+Entity = ID
+Component = reine Daten
+System = verarbeitet Entities mit bestimmten Komponenten
+Trennung von Logik & Daten → testbar & modular
+
+
+# Workflows
