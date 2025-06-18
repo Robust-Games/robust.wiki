@@ -1,5 +1,4 @@
 # Projektstruktur
-
 ```text
 .
 ├── lib/                   # Externe Abhängigkeiten (JARs, u.a. Spring Boot, Jackson)
