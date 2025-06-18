@@ -13,7 +13,7 @@
 │   ├── settings.gradle.kts
 │   ├── src/               # Quellcode & Tests
 │   └── system/            # FXGL-Bundle, Dokumentation
-├── robustServer/          # Server (Spring Boot, REST/HTTP)
+├── robustServer/          # Server fxgl-net Modul/ FXGL-NetServer
 │   ├── build/             # Build-Artefakte
 │   ├── build.gradle.kts
 │   ├── gradle/
@@ -35,19 +35,19 @@ system
 Grund für Multimodul:
 Getrennte Abhängigkeiten, unterschiedliche Buildziele.
 
-# Entitäten Übersicht
-
-# Networking
-* Server: Single-Source-of-Truth
-* Client: Fat-Client, enthält gesamte Spiellogik
-* Rollback: bei verspäteten Server-Updates
-
 #  ECS-Arbeitsweise
 
 Entity = ID
 * Component = reine Daten
 * System = verarbeitet Entities mit bestimmten Komponenten
 * Trennung von Logik & Daten → testbar & modular
+
+# Entitäten -  Übersicht
+
+# Networking
+* Server: Single-Source-of-Truth
+* Client: Fat-Client, enthält gesamte Spiellogik
+* Rollback: bei verspäteten Server-Updates
 
 
 # Workflows
