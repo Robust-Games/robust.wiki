@@ -51,3 +51,7 @@ Trennung von Logik & Daten → testbar & modular
 
 
 # Workflows
+
+## Client-Server Kommunikation
+## Rundensystem
+## Animationssystem
