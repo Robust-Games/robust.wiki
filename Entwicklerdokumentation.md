@@ -45,9 +45,9 @@ Getrennte Abhängigkeiten, unterschiedliche Buildziele.
 #  ECS-Arbeitsweise
 
 Entity = ID
-Component = reine Daten
-System = verarbeitet Entities mit bestimmten Komponenten
-Trennung von Logik & Daten → testbar & modular
+* Component = reine Daten
+* System = verarbeitet Entities mit bestimmten Komponenten
+* Trennung von Logik & Daten → testbar & modular
 
 
 # Workflows
