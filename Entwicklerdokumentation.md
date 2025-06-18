@@ -1,4 +1,6 @@
 # Projektstruktur
+
+```text
 .
 ├── lib/                   # Externe Abhängigkeiten (JARs, u.a. Spring Boot, Jackson)
 ├── logs/                  # FXGL Logdateien (automatisch generiert)
