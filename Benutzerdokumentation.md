@@ -20,7 +20,8 @@ Das Hauptmenü umfasst die folgenden Menüpunkte:
 
 ## GUI
 
-*(Hier bitte ein Bild der GUI einfügen)*
+![GUI](https://github.com/user-attachments/assets/aa343698-493b-454a-8bd5-9532383c7269)
+
 
 Der Spieler wählt aus, welche Aktion er ausführen möchte. Er verfügt über **5 Aktionspunkte (AP)** pro Zug, um seine Aktionen zu planen. Folgende Aktionen stehen zur Verfügung:
 
