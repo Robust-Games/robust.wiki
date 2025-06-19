@@ -40,16 +40,23 @@ Werden die Aktionen gleichzeitig von beiden Spielern gewählt, erfolgt die Ausf�
 **Beispiel 1:**  
 - Spieler 1: move  
 - Spieler 2: shoot  
-→ Reihenfolge der Ausführung: Spieler 1 move → Spieler 2 shoot
+
+ Reihenfolge der Ausführung: 
+Spieler 1 move > Spieler 2 shoot
 
 **Beispiel 2:**  
 - Spieler 1: shoot, move  
 - Spieler 2: move, shoot  
-→ Reihenfolge der Ausführung:  
-1. Spieler 1 move  
-2. Spieler 2 move  
-3. Spieler 1 shoot  
-4. Spieler 2 shoot
+
+Reihenfolge der Ausführung:  
+Spieler 1 shoot > Spieler 1 und Spieler 2 move > Spieler 1 shoot
+
+**Beispiel 3:**  
+- Spieler 1: move, shoot  
+- Spieler 2: shoot, move  
+
+Reihenfolge der Ausführung:  
+Spieler 1 move > Spieler 1 und Spieler 2 shoot > Spieler 1 move
 
 ---
 
