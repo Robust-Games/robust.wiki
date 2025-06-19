@@ -22,6 +22,8 @@ Das Hauptmenü umfasst die folgenden Menüpunkte:
 
 ![GUI](https://github.com/user-attachments/assets/aa343698-493b-454a-8bd5-9532383c7269)
 
+## **Phase 1:** 
+### Zugplanung
 
 Der Spieler wählt aus, welche Aktion er ausführen möchte. Er verfügt über **5 Aktionspunkte (AP)** pro Zug, um seine Aktionen zu planen. Folgende Aktionen stehen zur Verfügung:
 
@@ -43,10 +45,15 @@ Der Spieler wählt aus, welche Aktion er ausführen möchte. Er verfügt über *
 
 ### Zug beenden
 
-Nachdem die gewünschten Aktionen geplant wurden, **muss der Zug mit dem _End Turn_-Button abgeschlossen werden**. Erst dann wird die Ausführung gestartet.
+Nachdem die gewünschten Aktionen geplant wurden, **muss** der Zug mit dem **"_End Turn_"-Button** abgeschlossen werden. Erst dann wird die Ausführung gestartet.
 
 
-### Ablauf bei Aktionen
+## **Phase 2:** 
+### Warten bis beide Spieler die Planungsphase beendet haben
+
+Nachdem beide Spieler ihre Aktionen gewählt haben, werden die Spielzüge ausgeführt.
+
+### Ablauf bei der Ausführung der Aktionen
 
 Werden die Aktionen gleichzeitig von beiden Spielern gewählt, erfolgt die Ausführung nach folgender Reihenfolge:
 
