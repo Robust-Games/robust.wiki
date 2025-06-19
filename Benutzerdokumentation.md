@@ -49,11 +49,11 @@ Nachdem die gewünschten Aktionen geplant wurden, **muss** der Zug mit dem **"_E
 
 
 ## **Phase 2:** 
-### Warten bis beide Spieler die Planungsphase beendet haben
+### Ausführungsstart
 
 Nachdem beide Spieler ihre Aktionen gewählt haben, werden die Spielzüge ausgeführt.
 
-### Ablauf bei der Ausführung der Aktionen
+### Ablauf der Aktions-Ausführung
 
 Werden die Aktionen gleichzeitig von beiden Spielern gewählt, erfolgt die Ausführung nach folgender Reihenfolge:
 
