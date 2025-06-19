@@ -33,6 +33,14 @@ Der Spieler wählt aus, welche Aktion er ausführen möchte. Er verfügt über *
   Kosten: 3 AP  
   Mögliche Ziele werden farblich hervorgehoben. Der Schuss erfolgt auf das ausgewählte Feld.
 
+- **RotateLeft**:  
+  Kosten: 0 AP  
+  Rotiert die Richtung in der der Panzer sich ausrichtet gegen den Uhrzeigersinn
+
+- **RotateLeft**:  
+  Kosten: 0 AP  
+  Rotiert die Richtung in der der Panzer sich ausrichtet mit dem Uhrzeigersinn
+
 ### Ablauf bei Aktionen
 
 Werden die Aktionen gleichzeitig von beiden Spielern gewählt, erfolgt die Ausführung nach folgender Reihenfolge:
