@@ -1,40 +1,68 @@
-# GitHub Actions Workflow: Build robustServer
+# GitHub Actions Workflows für RobustServer
 
-Dieser Workflow automatisiert den Build-Prozess des `robustServer`-Moduls auf GitHub bei Änderungen im Code oder den Workflows.
+Dieses Dokument beschreibt zwei zentrale GitHub Actions Workflows, die für das Projektmodul `RobustServer` konfiguriert sind:
 
-##  Trigger
+- **Build**: Kompiliert und verpackt den Code (ohne Tests)
+- **Continuous Integration (CI)**: Führt Tests aus und erzeugt Coverage-Berichte
 
-Der Workflow wird ausgelöst bei:
+---
 
-- **Push** auf die Branches `main` oder `tests`, **wenn** Dateien in diesen Pfaden geändert wurden:
+## 1. Build Workflow
+
+###  Trigger
+
+Der Build startet bei:
+
+- Push auf `main` oder `tests` (nur wenn Änderungen in diesen Pfaden vorliegen):
   - `robustServer/**`
   - `.github/workflows/**`
-  
-- **Pull Requests**, die auf `main` oder `tests` zielen und Änderungen in den oben genannten Pfaden enthalten.
 
-Ziel: Builds nur auslösen, wenn relevante Teile des Repos betroffen sind (Backend-Logik oder Buildskripte).
+- Pull Requests auf dieselben Branches und Pfade.
+
+### Job: `build`
+
+| Schritt                      | Beschreibung                                                                                   |
+|-----------------------------|-----------------------------------------------------------------------------------------------|
+| Checkout Repo               | Klont das Repository in den Runner.                                                           |
+| Set up JDK 21               | Installiert Java 21 (Temurin) für den Build-Prozess.                                          |
+| Gradle Wrapper ausführbar machen | Macht `./gradlew` ausführbar.                                                             |
+| Projekt bauen (ohne Tests)  | Baut das Projekt mit `./gradlew build -x test`.                                               |
+| Build-Artefakte hochladen   | Lädt die erzeugte `.jar`-Datei als Artefakt in GitHub hoch.                                  |
+| Java-Version prüfen         | Gibt die verwendete Java-Version aus.                                                        |
+| Spring Boot Version prüfen  | Listet die Spring-Boot-Abhängigkeit im Projekt auf.                                          |
+| Dependency Updates prüfen   | Prüft verfügbare Updates für Dependencies via Plugin `com.github.ben-manes.versions`.        |
+
+###  Zweck
+
+Sicherstellung, dass der Code ohne Fehler kompiliert, sowie Überblick über verwendete Java- und Spring-Versionen und Abhängigkeitsstatus.
 
 ---
 
-## Schritte im Job `build`
+## 2. Continuous Integration (Test & Coverage)
 
-| Schritt | Beschreibung |
-|--------|--------------|
-| **Checkout Repo** | Holt den aktuellen Stand des Repos in die Runner-Umgebung. |
-| **Set up JDK 21** | Installiert Java 21 (Temurin), um den Build auszuführen. |
-| **gradlew ausführbar machen** | Macht das Gradle-Wrapper-Skript im `robustServer`-Verzeichnis ausführbar (`chmod +x`). |
-| **Projekt bauen (ohne Tests)** | Führt den Build-Prozess mit Gradle aus, jedoch ohne Tests (`-x test`). Dadurch wird nur der Code kompiliert und gepackt. |
-| **Build-Artefakte hochladen** | Lädt die erzeugte `.jar`-Datei (aus `build/libs/`) als Artefakt in GitHub hoch, damit sie später heruntergeladen oder verwendet werden kann. |
-| **Java-Version prüfen** | Gibt die aktuell verwendete Java-Version aus – zur Kontrolle. |
-| **Spring Boot Version prüfen** | Zeigt die genaue Version der Spring-Boot-Abhängigkeit (`spring-boot-starter`) im Projekt. Nützlich zur Überprüfung von Versionskonflikten. |
-| **Dependency Updates prüfen** | Listet mögliche Updates für Abhängigkeiten mithilfe des Plugins `com.github.ben-manes.versions`. Damit lässt sich technische Schuld frühzeitig erkennen. |
+###  Trigger
 
----
+Der CI-Testworkflow wird bei denselben Bedingungen wie der Build ausgelöst, aber mit Pfad- und Branch-Unterscheidung für `RobustServer` (Großschreibung beachten):
 
-## Hinweise
+- Push oder Pull Request auf `main` oder `tests`
+- Änderungen in:
+  - `RobustServer/**`
+  - `.github/workflows/**`
 
-- Es werden **keine Unit-Tests** oder statischen Analysen durchgeführt.
-- Für vollständige CI (z. B. mit Tests, Linting oder Security-Checks) müsste der Workflow erweitert werden.
-- Der Workflow ist für ein Java-Projekt mit **Gradle** und Unterverzeichnis `robustServer` konfiguriert.
+###  Job: `test`
+
+| Schritt                      | Beschreibung                                                                                   |
+|-----------------------------|-----------------------------------------------------------------------------------------------|
+| Checkout Repo               | Klont das Repository.                                                                          |
+| Set up JDK 21               | Installiert Java 21 (Temurin).                                                                |
+| Gradle Wrapper ausführbar machen | Macht `./gradlew` ausführbar.                                                             |
+| Tests ausführen             | Führt Unit- und Integrationstests mit `./gradlew test` aus.                                   |
+| Coverage-Report erzeugen    | Erzeugt Code-Coverage-Bericht mit `jacocoTestReport`.                                         |
+| Coverage-Report hochladen   | Lädt den Coverage-Report (`build/reports/jacoco/test/html`) als Artefakt hoch.                 |
+
+###  Zweck
+
+Automatisches Testen des Codes und Erfassung der Testabdeckung zur Qualitätssicherung.
+
 
 
