@@ -41,6 +41,11 @@ Der Spieler wählt aus, welche Aktion er ausführen möchte. Er verfügt über *
   Kosten: 0 AP  
   Rotiert die Richtung in der der Panzer sich ausrichtet mit dem Uhrzeigersinn
 
+### Zug beenden
+
+Nachdem die gewünschten Aktionen geplant wurden, **muss der Zug mit dem _End Turn_-Button abgeschlossen werden**. Erst dann wird die Ausführung gestartet.
+
+
 ### Ablauf bei Aktionen
 
 Werden die Aktionen gleichzeitig von beiden Spielern gewählt, erfolgt die Ausführung nach folgender Reihenfolge:
