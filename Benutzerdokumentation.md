@@ -1,3 +1,60 @@
 # Bedienungsanleitung
 
-Für Setup siehe: [https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen](https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen)
+## Setup
+ [https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen](https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen)
+
+## Spiel starten
+In IntelliJ folge dem Pfad: ```robust/robustClient/src/main/java/com/robustgames/robustclient/application/RobustApplication```
+Klicke den Run Button
+
+# Spielmenü
+
+Das Hauptmenü umfasst die folgenden Menüpunkte:  
+- **Start**  
+- **Settings**  
+- **Musik**
+
+---
+
+# Rundenablauf
+
+## GUI
+
+*(Hier bitte ein Bild der GUI einfügen)*
+
+Der Spieler wählt aus, welche Aktion er ausführen möchte. Er verfügt über **5 Aktionspunkte (AP)** pro Zug, um seine Aktionen zu planen. Folgende Aktionen stehen zur Verfügung:
+
+- **Move**:  
+  Kosten: 1 AP pro Feld  
+  Bewegbare Felder werden farblich hervorgehoben. Durch Klick auf ein Feld wird der Panzer dorthin bewegt.
+
+- **Shoot**:  
+  Kosten: 3 AP  
+  Mögliche Ziele werden farblich hervorgehoben. Der Schuss erfolgt auf das ausgewählte Feld.
+
+### Ablauf bei Aktionen
+
+Werden die Aktionen gleichzeitig von beiden Spielern gewählt, erfolgt die Ausführung nach folgender Reihenfolge:
+
+**Beispiel 1:**  
+- Spieler 1: move  
+- Spieler 2: shoot  
+→ Reihenfolge der Ausführung: Spieler 1 move → Spieler 2 shoot
+
+**Beispiel 2:**  
+- Spieler 1: shoot, move  
+- Spieler 2: move, shoot  
+→ Reihenfolge der Ausführung:  
+1. Spieler 1 move  
+2. Spieler 2 move  
+3. Spieler 1 shoot  
+4. Spieler 2 shoot
+
+---
+
+# Spielende
+
+Das Spiel endet, wenn entweder eine Stadt oder ein Panzer zerstört wird.
+
+**Besondere Regel bei gleichzeitiger Zerstörung:**  
+Falls im letzten Zug sowohl ein Panzer als auch eine Stadt oder zwei Städte und zwei Panzer zerstört werden, endet das Spiel unentschieden.
