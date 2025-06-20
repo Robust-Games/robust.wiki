@@ -42,7 +42,7 @@ Entity = ID
 * System = verarbeitet Entities mit bestimmten Komponenten
 * Trennung von Logik & Daten → testbar & modular
 
-# Entitäten -  Übersicht
+# Entitäten - Component Übersicht
 
 # Networking
 * Server: Single-Source-of-Truth
