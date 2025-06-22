@@ -55,6 +55,12 @@ Nachdem beide Spieler ihre Aktionen gewählt haben, werden die Spielzüge ausgef
 
 ### Ablauf der Aktions-Ausführung
 
+Regeln:
+* Nach einer Shoot Aktion keine Bewegung möglich
+* Vor einer Shoot Aktion Bewegung nur um zwei Felder möglich (2 AP move + 3 AP Shoot = 5 AP)
+
+#### Alternative nicht implementiert
+
 Werden die Aktionen gleichzeitig von beiden Spielern gewählt, erfolgt die Ausführung nach folgender Reihenfolge:
 
 **Beispiel 1:**  
@@ -78,6 +84,7 @@ Spieler 1 shoot > Spieler 1 und Spieler 2 move > Spieler 1 shoot
 Reihenfolge der Ausführung:  
 Spieler 1 move > Spieler 1 und Spieler 2 shoot > Spieler 1 move
 
+
 ---
 
 # Spielende
@@ -86,3 +93,4 @@ Das Spiel endet, wenn entweder eine Stadt oder ein Panzer zerstört wird.
 
 **Besondere Regel bei gleichzeitiger Zerstörung:**  
 Falls im letzten Zug sowohl ein Panzer als auch eine Stadt oder zwei Städte und zwei Panzer zerstört werden, endet das Spiel unentschieden.
+
