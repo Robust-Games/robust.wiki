@@ -4,6 +4,10 @@ Dieses Dokument beschreibt zwei zentrale GitHub Actions Workflows, die für das 
 
 - **Build**: Kompiliert und verpackt den Code (ohne Tests)
 - **Continuous Integration (CI)**: Führt Tests aus und erzeugt Coverage-Berichte
+- **GitHub** dient als zentrale Versionsverwaltung mit CI/CD-Plattform.
+- CI/CD-Pipeline automatisiert:
+  * Build-Prozess
+  * Testausführung (JUnit)
 
 ---
 

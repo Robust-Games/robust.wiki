@@ -104,24 +104,3 @@ Bei Problemen run:
 
 oder in IntelliJ über das Build- und Test-Tool.
 
-# 4. **Assets bearbeiten**
-
-* Tilemaps mit **Tiled** erstellen: [https://www.mapeditor.org/](https://www.mapeditor.org/)
-* Animationen mit **Aseprite** bearbeiten: [https://www.aseprite.org/](https://www.aseprite.org/)
-
----
-
-# 5. **Deployment-Details**
-
-## **GitHub** dient als zentrale Versionsverwaltung mit CI/CD-Plattform.
-## CI/CD-Pipeline automatisiert:
-
-* Build-Prozess
-* Testausführung (JUnit)
-
----
-
-# 4. Hinweise
-## 4.1 Linux-Spezifisch:
-## 4.2 Windows-Spezifisch:
-## 4.3 Mac-Spezifisch:

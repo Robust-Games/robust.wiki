@@ -1,72 +1,21 @@
-# Test Coverage
 
-Zum Ausführen mit Test Coverage im IDE:  
-Beim Starten der Anwendung **"Run with Coverage"** auswählen.
+# Quality Assurance
 
----
+Funktionstests
+Neue Features werden vor Integration manuell geprüft
+Verantwortung liegt beim jeweiligen Entwickler
+Ergänzt durch Code Reviews im Team
+Bug Reports
+Fehler werden dokumentiert und priorisiert behoben
+CI/CD-Pipeline
+Tests laufen automatisch bei jedem Push
+Verhindert fehlerhafte Commits im Main
 
-# Checkstyle
+# CI/CD 
 
-Checkstyle ist ein Tool zur statischen Codeanalyse.
-
-## Installation
-
-- Installiere das Plugin **Checkstyle-IDEA** in deiner IDE.
-
-## Verwendung
-
-- Gehe in der IDE zu:  
-  `Files`>`Settings`>`Tools` > `Checkstyle`
-- Wähle die Konfiguration **google** aus (strengere Regeln).
-- Wenn Probleme auftreten, kann man später auf **sun** umstellen (weniger streng).
-
----
-
-# TextFX / FXGL Tests
-
-### Anpassung in `build.gradle` notwendig.
-```java
-apply plugin: 'jacoco'
-
-jacoco {
-    toolVersion = "0.8.10"
-}
-
-test {
-    useJUnitPlatform()
-    finalizedBy jacocoTestReport
-}
-
-jacocoTestReport {
-    dependsOn test
-    reports {
-        xml.required = true
-        html.required = true
-    }
-}
-
-```
+[CI-CD.md](CI-CD.md)
 
 
-### Beispiel-Testklasse:
-
-```java
-public class RobustServerApplicationTest extends FxGLTest {
-
-    @Override
-    protected void initSettings(GameSettings settings) {
-        settings.setWidth(800);
-        settings.setHeight(600);
-        settings.setTitle("Test");
-    }
-
-    @Test
-    public void testGameStarts() {
-        // Anwendung starten
-        runOnce(() -> {
-            assertNotNull(FXGL.getGameScene());
-            // weitere Assertions...
-        });
-    }
-}
-```
+# Testvorberitungen:
+* [Use‐Case‐Server.md](Use%E2%80%90Case%E2%80%90Server.md)
+* [Use‐Case‐Spiel.md](Use%E2%80%90Case%E2%80%90Spiel.md)

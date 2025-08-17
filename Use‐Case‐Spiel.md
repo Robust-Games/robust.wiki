@@ -38,7 +38,7 @@
 **Ablauf:**  
 1. Spieler startet Spiel  
 2. System weist Match zu  
-3. Panzer wird positioniert  
+3. Panzer wird positioniert und Map geladen
 
 ---
 
