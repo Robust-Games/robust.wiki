@@ -17,15 +17,15 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
     - Bereits umgesetzt
     - Geplante Erweiterungen  
   - Grundlegende Technologien
-- [Installations‐-&-Setup‐Anleitungen](Installations%E2%80%90-%26-Setup%E2%80%90Anleitungen.md)
+- [Installations‐-&-Setup‐Anleitungen](https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen)
   - Setup
   - lokale Installationsanleitung
-- [Benutzerdokumentation](Benutzerdokumentation.md)
+- [Benutzerdokumentation](https://github.com/Robust-Games/robust/wiki/Benutzerdokumentation)
   - Spielstart
   - Menü Vorstellung
   - Rundenablauf
   - Ziel
-- [Entwicklerdokumentation](Entwicklerdokumentation.md)
+- [Entwicklerdokumentation](https://github.com/Robust-Games/robust/wiki/Entwicklerdokumentation)
   - Verwendete Tools & Technologien
   - Projektstruktur
     - [Projektstruktur.md](Projektstruktur.md)
@@ -35,7 +35,7 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
     - [ServerClientKommunikation.md](ServerClientKommunikation.md)
     - Thread
   - Assets
-- [Build-/CI-Informationen](CI-CD.md)
+- [Build-/CI-Informationen](https://github.com/Robust-Games/robust/wiki/CI-CD)
 - [Workflows](Workflows.md)
   - Issue anlegen
   - Branchmanagment
