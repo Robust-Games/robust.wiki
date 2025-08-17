@@ -55,11 +55,11 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
 ---
 
 ## Team
-- **Carolin Scheffler** als Double Doku&Test
+
 - **Ersin Yesiltas** als Github-Master
 - **Burak Altun** als Alpha Architect
 - **Nico Steiner** als Grand Koordinator
-
+- **Carolin Scheffler** als Double Doku&Test
 
 ## Credits
 
