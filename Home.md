@@ -10,7 +10,7 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
 
 ## Inhaltsverzeichnis
 
-- [Projektübersicht](Projekt%C3%BCbersicht.md)
+- [Projektübersicht](https://github.com/Robust-Games/robust/wiki/Projekt%C3%BCbersicht)
   - Projektziele
   - Gameplay 
   - Features 
