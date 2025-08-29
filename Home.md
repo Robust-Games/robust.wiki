@@ -28,7 +28,7 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
 - [Entwicklerdokumentation](https://github.com/Robust-Games/robust/wiki/Entwicklerdokumentation)
   - Verwendete Tools & Technologien
   - Projektstruktur
-    - [Projektstruktur.md](Projektstruktur.md)
+    - [Projektstruktur](https://github.com/Robust-Games/robust/wiki/Projektstruktur)
   - Entität-Component-Modell
     - [EntitätComponentenModell.md](Entit%C3%A4tComponentenModell.md)
   - Client-Server Kommunikation
