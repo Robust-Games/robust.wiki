@@ -48,7 +48,7 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
 ## Hinweise
 
 - Beiträge und Verbesserungen sind jederzeit willkommen.
-- Für den schnellen Einstieg ins Projekt siehe auch die [README im Repository](../..).
+- Für den schnellen Einstieg ins Projekt siehe auch die [README im Repository](https://github.com/Robust-Games/robust).
 - README = Visitenkarte des Projekts
 - Home = Inhaltsverzeichniss + Übersicht
 
