@@ -18,3 +18,6 @@
 # Testvorberitungen:
 * [Use‐Case‐Server](https://github.com/Robust-Games/robust/wiki/Use%E2%80%90Case%E2%80%90Server)
 * [Use‐Case‐Spiel](https://github.com/Robust-Games/robust/wiki/Use%E2%80%90Case%E2%80%90Spiel)
+
+# JUnit - tests
+Leider nicht erfoglreich, aber im Branch *test* der beste Ansatz
