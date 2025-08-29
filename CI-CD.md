@@ -1,3 +1,7 @@
+# Nutzen
+
+Aufgrund von ständigem austausch von springboot, tests und neuen funktionalitäten wurde diese Praxis verworfen, verbeleibt da update geplant
+
 ## 1) Build (`Build.yml`)
 
 **Zweck:** Schneller Build des **robustServer** (ohne Tests) zur Verifikation der Build-Pipeline und zum Bereitstellen eines JAR-Artefakts.
