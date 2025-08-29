@@ -18,4 +18,4 @@ Verhindert fehlerhafte Commits im Main
 
 # Testvorberitungen:
 * [Use‐Case‐Server](https://github.com/Robust-Games/robust/wiki/Use%E2%80%90Case%E2%80%90Server)
-* [Use‐Case‐Spiel](U[se%E2%80%90Case%E2%80%90Spiel.md](https://github.com/Robust-Games/robust/wiki/Use%E2%80%90Case%E2%80%90Spiel))
+* [Use‐Case‐Spiel](https://github.com/Robust-Games/robust/wiki/Use%E2%80%90Case%E2%80%90Spiel)
