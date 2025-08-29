@@ -43,8 +43,6 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
   - Pull Request
   - Realse
 
-- [Troubleshooting](FAQ/Troubleshooting.md)
-
 ---
 
 ## Hinweise
