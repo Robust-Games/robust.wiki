@@ -13,9 +13,9 @@ Verhindert fehlerhafte Commits im Main
 
 # CI/CD 
 
-[CI-CD.md](CI-CD.md)
+[CI-CD](https://github.com/Robust-Games/robust/wiki/CI-CD)
 
 
 # Testvorberitungen:
-* [Use‐Case‐Server.md](Use%E2%80%90Case%E2%80%90Server.md)
-* [Use‐Case‐Spiel.md](Use%E2%80%90Case%E2%80%90Spiel.md)
+* [Use‐Case‐Server](https://github.com/Robust-Games/robust/wiki/Use%E2%80%90Case%E2%80%90Server)
+* [Use‐Case‐Spiel](U[se%E2%80%90Case%E2%80%90Spiel.md](https://github.com/Robust-Games/robust/wiki/Use%E2%80%90Case%E2%80%90Spiel))
