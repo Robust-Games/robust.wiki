@@ -35,7 +35,7 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
     - [ServerClientKommunikation](https://github.com/Robust-Games/robust/wiki/ServerClientKommunikation)
     - Thread
   - Assets
-- [Build-/CI-Informationen](https://github.com/Robust-Games/robust/wiki/CI-CD)
+- [Testvorgehen](https://github.com/Robust-Games/robust/wiki/Testvorgehen)
 - [Workflows](https://github.com/Robust-Games/robust/wiki/Workflows)
   - Issue anlegen
   - Branchmanagment
