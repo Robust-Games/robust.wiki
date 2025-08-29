@@ -1,196 +1,116 @@
-# GitHub Actions Workflows für RobustServer
+## 1) Build (`Build.yml`)
 
-Dieses Dokument beschreibt zwei zentrale GitHub Actions Workflows, die für das Projektmodul `RobustServer` konfiguriert sind:
+**Zweck:** Schneller Build des **robustServer** (ohne Tests) zur Verifikation der Build-Pipeline und zum Bereitstellen eines JAR-Artefakts.
 
-- **Build**: Kompiliert und verpackt den Code (ohne Tests)
-- **Continuous Integration (CI)**: Führt Tests aus und erzeugt Coverage-Berichte
-- **GitHub** dient als zentrale Versionsverwaltung mit CI/CD-Plattform.
-- CI/CD-Pipeline automatisiert:
-  * Build-Prozess
-  * Testausführung (JUnit)
+**Trigger:**
+- `push` und `pull_request` auf `main` oder `tests`
+- Nur wenn sich etwas unter `robustServer/**` oder `.github/workflows/**` ändert
 
----
+**Läuft auf:** `ubuntu-latest`
 
-## 1. Build Workflow
+**Wesentliche Schritte:**
+- Checkout & JDK 21 (Temurin)
+- `chmod +x robustServer/gradlew`
+- **Build ohne Tests:** `./gradlew build -x test` (`working-directory: robustServer`)
+- **Artefakt-Upload:** `robustServer/build/libs/*.jar`
+- Diagnose:
+  - `java -version`
+  - Spring Boot Dependency Insight: `./gradlew dependencyInsight --dependency spring-boot-starter`
+  - Abhängigkeiten prüfen: `./gradlew dependencyUpdates`
 
-###  Trigger
-
-Der Build startet bei:
-
-- Push auf `main` oder `tests` (nur wenn Änderungen in diesen Pfaden vorliegen):
-  - `robustServer/**`
-  - `.github/workflows/**`
-
-- Pull Requests auf dieselben Branches und Pfade.
-
-### Job: `build`
-
-| Schritt                      | Beschreibung                                                                                   |
-|-----------------------------|-----------------------------------------------------------------------------------------------|
-| Checkout Repo               | Klont das Repository in den Runner.                                                           |
-| Set up JDK 21               | Installiert Java 21 (Temurin) für den Build-Prozess.                                          |
-| Gradle Wrapper ausführbar machen | Macht `./gradlew` ausführbar.                                                             |
-| Projekt bauen (ohne Tests)  | Baut das Projekt mit `./gradlew build -x test`.                                               |
-| Build-Artefakte hochladen   | Lädt die erzeugte `.jar`-Datei als Artefakt in GitHub hoch.                                  |
-| Java-Version prüfen         | Gibt die verwendete Java-Version aus.                                                        |
-| Spring Boot Version prüfen  | Listet die Spring-Boot-Abhängigkeit im Projekt auf.                                          |
-| Dependency Updates prüfen   | Prüft verfügbare Updates für Dependencies via Plugin `com.github.ben-manes.versions`.        |
-
-###  Zweck
-
-Sicherstellung, dass der Code ohne Fehler kompiliert, sowie Überblick über verwendete Java- und Spring-Versionen und Abhängigkeitsstatus.
+**Ergebnis:**
+- Artefaktpaket `build-artifacts` (Server-JARs) im Actions-Run zum Download
 
 ---
 
-## 2. Continuous Integration (Test & Coverage)
+## 2) Continuous Delivery (`Continuous Delivery.yml`)
 
-###  Trigger
+**Zweck:** **Automatische Releases** für **Server** und **Client** bei jedem Push auf `main`.
 
-Der CI-Testworkflow wird bei denselben Bedingungen wie der Build ausgelöst, aber mit Pfad- und Branch-Unterscheidung für `RobustServer` (Großschreibung beachten):
+**Trigger:**
+- `push` auf `main`
 
-- Push oder Pull Request auf `main` oder `tests`
-- Änderungen in:
-  - `RobustServer/**`
-  - `.github/workflows/**`
+**Jobs:**
+### a) `build-and-release-robustServer`
+- Checkout & JDK 21
+- `chmod +x robustServer/gradlew`
+- **Build:** `./gradlew build`
+- Commit-Message einlesen (für Release-Body)
+- **GitHub Release erstellen**:
+  - **Tag:** `robustServer-${{ github.sha }}`
+  - **Name:** `robustServer Release ${{ github.sha }}`
+  - **Body:** letzte Commit-Message
+- **JAR hochladen:** `robustServer/build/libs/*.jar`
 
-###  Job: `test`
+### b) `build-and-release-robustClient`
+- Analog zum Server:
+  - **Tag:** `robustClient-${{ github.sha }}`
+  - **Name:** `robustClient Release ${{ github.sha }}`
+  - **Body:** letzte Commit-Message
+  - **JAR hochladen:** `robustClient/build/libs/*.jar`
 
-| Schritt                      | Beschreibung                                                                                   |
-|-----------------------------|-----------------------------------------------------------------------------------------------|
-| Checkout Repo               | Klont das Repository.                                                                          |
-| Set up JDK 21               | Installiert Java 21 (Temurin).                                                                |
-| Gradle Wrapper ausführbar machen | Macht `./gradlew` ausführbar.                                                             |
-| Tests ausführen             | Führt Unit- und Integrationstests mit `./gradlew test` aus.                                   |
-| Coverage-Report erzeugen    | Erzeugt Code-Coverage-Bericht mit `jacocoTestReport`.                                         |
-| Coverage-Report hochladen   | Lädt den Coverage-Report (`build/reports/jacoco/test/html`) als Artefakt hoch.                 |
-
-###  Zweck
-
-Automatisches Testen des Codes und Erfassung der Testabdeckung zur Qualitätssicherung.
-
-# GitHub Actions Workflows für RobustServer
-
-Dieses Dokument beschreibt zwei zentrale GitHub Actions Workflows, die für das Projektmodul `RobustServer` konfiguriert sind:
-
-- **Build**: Kompiliert und verpackt den Code (ohne Tests)  
-- **Continuous Integration (CI)**: Führt Tests aus und erzeugt Coverage-Berichte
+**Ergebnis:**
+- Zwei Releases pro Commit auf `main`: eines für **Server**, eines für **Client**, jeweils mit JAR-Assets.
 
 ---
 
-## 1. Build Workflow
+## 3) Continuous Integration (`Continuous Integration.yml`)
 
-### Trigger
+**Zweck:** **Tests & Coverage** für **Client** und **Server** bei Änderungen oder PRs.
 
-Der Build startet bei:
+**Trigger:**
+- `push` und `pull_request` auf `main` oder `tests`
+- Nur wenn sich etwas unter `robustClient/**`, `robustServer/**` oder `.github/workflows/**` ändert
 
-- Push auf `main` oder `tests` (nur wenn Änderungen in diesen Pfaden vorliegen):  
-  - `robustServer/**`  
-  - `.github/workflows/**`
+**Jobs:**
+### a) `test-robustClient`
+- Checkout & JDK 21
+- `chmod +x robustClient/gradlew`
+- **Tests:** `./gradlew test`
+- **Coverage-Report:** `./gradlew jacocoTestReport`
+- **Upload Coverage (Artefakt):** `robustClient/build/reports/jacoco/test/html`
 
-- Pull Requests auf dieselben Branches und Pfade.
+### b) `test-robustServer`
+- Checkout & JDK 21
+- `chmod +x robustServer/gradlew`
+- **Tests:** `./gradlew test`
+- **Coverage-Report:** `./gradlew jacocoTestReport`
+- **Upload Coverage (Artefakt):** `robustServer/build/reports/jacoco/test/html`
 
-### Job: `build`
-
-| Schritt                      | Beschreibung                                                                                   |
-|-----------------------------|-----------------------------------------------------------------------------------------------|
-| Checkout Repo               | Klont das Repository in den Runner.                                                           |
-| Set up JDK 21               | Installiert Java 21 (Temurin) für den Build-Prozess.                                          |
-| Gradle Wrapper ausführbar machen | Macht `./gradlew` ausführbar.                                                             |
-| Projekt bauen (ohne Tests)  | Baut das Projekt mit `./gradlew build -x test`.                                               |
-| Build-Artefakte hochladen   | Lädt die erzeugte `.jar`-Datei als Artefakt in GitHub hoch.                                  |
-| Java-Version prüfen         | Gibt die verwendete Java-Version aus.                                                        |
-| Spring Boot Version prüfen  | Listet die Spring-Boot-Abhängigkeit im Projekt auf.                                          |
-| Dependency Updates prüfen   | Prüft verfügbare Updates für Dependencies via Plugin `com.github.ben-manes.versions`.        |
-
-### Zweck
-
-Sicherstellung, dass der Code ohne Fehler kompiliert, sowie Überblick über verwendete Java- und Spring-Versionen und Abhängigkeitsstatus.
+**Ergebnis:**
+- Testläufe für beide Module
+- Downloadbare **HTML-Coverage-Reports** als Actions-Artefakte
 
 ---
 
-## 2. Continuous Integration (Test & Coverage)
+## 4) Debug Comment Check (`Debug Comment Check.yml`)
 
-### Trigger
+**Zweck:** Verhindert, dass **Debug-Kommentare** ins Repo gelangen.
 
-Der CI-Testworkflow wird bei denselben Bedingungen wie der Build ausgelöst, aber mit Pfad- und Branch-Unterscheidung für `RobustServer` (Großschreibung beachten):
+**Trigger:**
+- `push` und `pull_request` auf `main` oder `tests`
 
-- Push oder Pull Request auf `main` oder `tests`  
-- Änderungen in:  
-  - `RobustServer/**`  
-  - `.github/workflows/**`
+**Job:** `check-debug-comments`
+- Sucht rekursiv (außer `.github/workflows`) nach:
+  - **Inline:** `// DEBUG`
+  - **Block:** `/* DEBUG`
+- **Bei Fund:** Fehlerausgabe + **Exit 1** (Workflow schlägt fehl)
+- **Bei Nicht-Fund:** Positive Meldung
 
-### Job: `test`
-
-| Schritt                      | Beschreibung                                                                                   |
-|-----------------------------|-----------------------------------------------------------------------------------------------|
-| Checkout Repo               | Klont das Repository.                                                                          |
-| Set up JDK 21               | Installiert Java 21 (Temurin).                                                                |
-| Gradle Wrapper ausführbar machen | Macht `./gradlew` ausführbar.                                                             |
-| Tests ausführen             | Führt Unit- und Integrationstests mit `./gradlew test` aus.                                   |
-| Coverage-Report erzeugen    | Erzeugt Code-Coverage-Bericht mit `jacocoTestReport`.                                         |
-| Coverage-Report hochladen   | Lädt den Coverage-Report (`build/reports/jacoco/test/html`) als Artefakt hoch.                 |
-
-### Zweck
-
-Automatisches Testen des Codes und Erfassung der Testabdeckung zur Qualitätssicherung.
+**Ergebnis:**
+- PRs/Commits werden blockiert, solange Debug-Kommentare vorhanden sind
 
 ---
 
-## 3. Continuous Integration (CI) für robustClient & robustServer (Tests + Coverage)
+## 5) Zusammenspiel der Workflows
 
-### Trigger
+- **Build**: schneller „Smoke Build“ des Servers ohne Tests – gut für frühes Feedback und Artefakte in PRs.
+- **Continuous Integration**: führt **Tests + Coverage** für **beide** Module aus – gatekeeper für Qualität.
+- **Debug Comment Check**: läuft zusätzlich und verhindert versehentliche Debug-Reste.
+- **Continuous Delivery**: erzeugt **Produkt-Releases** (Server & Client) **nur** auf `main` und lädt JARs hoch.
 
-- Push oder Pull Request auf `main` oder `tests`  
-- Änderungen in:  
-  - `robustClient/**`  
-  - `robustServer/**`  
-  - `.github/workflows/**`
-
-### Job: `test`
-
-| Schritt                      | Beschreibung                                                                                   |
-|-----------------------------|-----------------------------------------------------------------------------------------------|
-| Checkout Repo               | Klont das Repository.                                                                          |
-| Set up JDK 21               | Installiert Java 21 (Temurin).                                                                |
-| Gradle Wrapper ausführbar machen (robustClient) | Macht `./robustClient/gradlew` ausführbar.                                   |
-| Tests ausführen (robustClient) | Führt Tests mit `./robustClient/gradlew test` aus.                                         |
-| Coverage-Report erzeugen (robustClient) | Erzeugt Coverage mit `./robustClient/gradlew jacocoTestReport`.                     |
-| Coverage-Report hochladen (robustClient) | Lädt Coverage-Report `robustClient/build/reports/jacoco/test/html` hoch.             |
-| Gradle Wrapper ausführbar machen (robustServer) | Macht `./robustServer/gradlew` ausführbar.                                   |
-| Tests ausführen (robustServer) | Führt Tests mit `./robustServer/gradlew test` aus.                                         |
-| Coverage-Report erzeugen (robustServer) | Erzeugt Coverage mit `./robustServer/gradlew jacocoTestReport`.                     |
-| Coverage-Report hochladen (robustServer) | Lädt Coverage-Report `robustServer/build/reports/jacoco/test/html` hoch.           |
-
-### Zweck
-
-Automatisches Testen und Coverage-Erfassung beider Module für ganzheitliche Qualitätssicherung.
-
----
-
-## 4. Continuous Delivery (CD): Automatisches Release bei Push auf `main`
-
-### Trigger
-
-- Push auf Branch `main`
-
-### Job: `build-and-release`
-
-| Schritt                 | Beschreibung                                                                                      |
-|------------------------|--------------------------------------------------------------------------------------------------|
-| Checkout Repo          | Klont das Repository.                                                                             |
-| Set up JDK 21          | Installiert Java 21 (Temurin).                                                                   |
-| Gradle Wrapper ausführbar machen (robustServer) | Macht `./robustServer/gradlew` ausführbar.                                            |
-| Projekt bauen (robustServer) | Baut das Projekt mit `./robustServer/gradlew build`.                                           |
-| Commit-Nachricht lesen  | Liest die letzte Commit-Message für das Release-Comment aus.                                     |
-| GitHub Release erstellen | Erstellt ein Release mit dem Commit-Hash als Tag und der Commit-Message als Beschreibung.        |
-| Release-Artefakt hochladen | Lädt die erzeugte `.jar` aus `robustServer/build/libs/` als Release-Asset hoch.                  |
-
-### Zweck
-
-Automatische Paketierung und Veröffentlichung neuer Releases bei jedem Push auf `main` inklusive Release-Notes aus Commit-Kommentaren.
-
----
-
-
-
-
+**Empfohlener Flow:**
+1. Feature/Issue-Branch → PR
+2. **CI** + **Debug Check** müssen grün sein
+3. Merge nach `main`
+4. **CD** erzeugt automatisch Releases für Server & Client
