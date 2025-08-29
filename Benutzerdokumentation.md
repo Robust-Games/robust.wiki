@@ -3,6 +3,13 @@
 ## Setup
  [https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen](https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen)
 
+Geplant:
+```bash
+cd robust
+./install.sh
+```
+Doppelklick auf die Robust Anwendung
+
 ## Spiel starten
 1. In IntelliJ folge dem Pfad:
 ```robust/robustClient/src/main/java/com/robustgames/robustclient/application/RobustApplication```
