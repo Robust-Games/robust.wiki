@@ -36,11 +36,13 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
     - Thread
   - Assets
 - [Build-/CI-Informationen](https://github.com/Robust-Games/robust/wiki/CI-CD)
-- [Workflows](Workflows.md)
+- [Workflows](https://github.com/Robust-Games/robust/wiki/Workflows)
   - Issue anlegen
   - Branchmanagment
   - Quality Assurance
   - Pull Request
+  - Realse
+
 - [Troubleshooting](FAQ/Troubleshooting.md)
 
 ---
