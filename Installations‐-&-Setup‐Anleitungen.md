@@ -8,8 +8,6 @@
 1. Tiled (für Tilemaps)
 1. Aseprite (für Animationen/Pixeldesign)
 
-Weiteres für die Dokumentation:
-[https://github.com/Robust-Games/robust/wiki/Technologien](https://github.com/Robust-Games/robust/wiki/Technologien)
 
 ---
 
