@@ -3,12 +3,20 @@
 ## Setup
  [Anleitungen](https://github.com/Robust-Games/robust/wiki/Installations%E2%80%90-&-Setup%E2%80%90Anleitungen)
 
-Geplant für linux, windows, MacOs:
+## Geplant für linux, windows, MacOs: 
+
+1.) Umgesetzt im Branch *Windows-distribution*:
+
+Öffne Ordner robust/bin/app.bat
+Doppelklick auf Datei app.bat
+
+2.) Umgesetzt im Branch *linux-distribution*
 ```bash
 cd robust
 ./install.sh
 ```
-Doppelklick auf die Robust Anwendung
+Doppelklick auf die Anwendung im Robust Ordner
+
 
 ## Spiel starten
 1. In IntelliJ folge dem Pfad:
