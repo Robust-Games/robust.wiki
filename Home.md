@@ -30,9 +30,9 @@ Dieses Wiki dient als zentrale Dokumentation für Nutzer:innen, Entwickler:innen
   - Projektstruktur
     - [Projektstruktur](https://github.com/Robust-Games/robust/wiki/Projektstruktur)
   - Entität-Component-Modell
-    - [EntitätComponentenModell.md](Entit%C3%A4tComponentenModell.md)
+    - [EntitätComponentenModell](https://github.com/Robust-Games/robust/wiki/Entit%C3%A4tComponentenModell)
   - Client-Server Kommunikation
-    - [ServerClientKommunikation.md](ServerClientKommunikation.md)
+    - [ServerClientKommunikation](https://github.com/Robust-Games/robust/wiki/ServerClientKommunikation)
     - Thread
   - Assets
 - [Build-/CI-Informationen](https://github.com/Robust-Games/robust/wiki/CI-CD)
