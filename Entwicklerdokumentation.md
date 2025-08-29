@@ -21,7 +21,7 @@ Development Stack (Java-basiert)
 * robustClient > FXGL-Spiel
 * robustServer > FXGL-Network
 
-→ weiteres hier: [Projektstruktur.md](Projektstruktur.md)
+→ weiteres hier: [Projektstruktur](https://github.com/Robust-Games/robust/wiki/Projektstruktur)
 
 ---
 
